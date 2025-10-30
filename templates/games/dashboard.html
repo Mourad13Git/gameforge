@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📂 Mon tableau de bord</h2>
+{% if games %}
+    <ul>
+    {% for game in games %}
+        <li>
+            <a href="{% url 'game_detail' game.id %}">{{ game.title }}</a>
+            ({{ game.genre }}) - Créé le {{ game.created_at|date:"d/m/Y H:i" }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Vous n’avez encore créé aucun jeu.</p>
+{% endif %}
+{% endblock %}

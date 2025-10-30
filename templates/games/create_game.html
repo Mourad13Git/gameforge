@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🎮 Créer un nouveau jeu</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <label for="prompt">Idée de jeu :</label><br>
+  <input type="text" name="prompt" id="prompt" required><br><br>
+
+  <label for="genre">Genre :</label><br>
+  <input type="text" name="genre" id="genre" value="Fantasy"><br><br>
+
+  <label for="ambiance">Ambiance :</label><br>
+  <input type="text" name="ambiance" id="ambiance" value="Dark"><br><br>
+
+  <button type="submit">Générer le jeu</button>
+</form>
+{% endblock %}

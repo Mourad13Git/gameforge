@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ game.title }}</h2>
+<p><strong>Genre :</strong> {{ game.genre }}</p>
+<p><strong>Ambiance :</strong> {{ game.ambiance }}</p>
+<p><strong>Histoire :</strong> {{ game.story }}</p>
+{% if game.image %}
+    <img src="/{{ game.image }}" alt="{{ game.title }}" style="max-width:500px;">
+{% endif %}
+<a href="{% url 'dashboard' %}">← Retour au tableau de bord</a>
+{% endblock %}
